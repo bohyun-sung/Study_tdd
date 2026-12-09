@@ -1,10 +1,10 @@
+
 package com.tdd;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.NullSource;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,84 +19,86 @@ class MemberValidatorTest {
     }
 
     @Test
-    @DisplayName("정상적인 회원가입 정보는 성공한다")
+    @DisplayName("정상적인 회원가입 정보는 예외가 발생하지 않는다")
     void 회원가입_성공() {
-        // Given
-        String email = "test@example.com";
-        String password = "password123";
-
-        // When
-        boolean result = validator.validate(email, password);
-
-        assertTrue(result);
+        assertDoesNotThrow(
+                () -> validator.validate(
+                        "test@example.com",
+                        "password123"
+                )
+        );
     }
 
     @ParameterizedTest
     @NullSource
-    @DisplayName("이메일이 null 이면 실패하는가")
-    void 회원가입_실패_이메일_null(String email) {
-        // Given
+    @DisplayName("이메일이 null이면 예외가 발생한다")
+    void 이메일_null_예외(String email) {
         String password = "password123";
 
-        // When
-        boolean result = validator.validate(email, password);
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> validator.validate(email, password)
+        );
 
-        assertFalse(result);
+        assertEquals("이메일은 필수입니다.", exception.getMessage());
     }
 
     @Test
-    @DisplayName("@만 들어가면 성공하는가")
-    void 회원가입_성공_이메일_이상() {
-        String email = "test@";
+    @DisplayName("@가 없는 이메일은 예외가 발생한다")
+    void 이메일_형식_예외() {
+        String email = "test";
         String password = "password123";
 
-        boolean result = validator.validate(email, password);
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> validator.validate(email, password)
+        );
 
-        assertTrue(result);
+        assertEquals(
+                "이메일 형식이 올바르지 않습니다.",
+                exception.getMessage()
+        );
     }
 
-
-
-    @Test
-    @DisplayName("비밀번호 8자 미만이면 회원가입에 실패")
-    void 회원가입_실패_비밀번호_8자이상() {
-        // Given
+    @ParameterizedTest
+    @NullSource
+    @DisplayName("비밀번호가 null이면 예외가 발생한다")
+    void 비밀번호_null_예외(String password) {
         String email = "test@example.com";
-        String password = "pass";
 
-        // When
-        boolean result = validator.validate(email, password);
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> validator.validate(email, password)
+        );
 
-        assertFalse(result);
+        assertEquals("비밀번호는 필수입니다.", exception.getMessage());
     }
-    @ParameterizedTest
-    @CsvSource({
-            "test@example.com, true",
-            "hello@gmail.com, true",
-            "testexample.com, false",
-            "test@, true",
-            "'', false"
-    })
-    void 이메일_검증(String email, boolean expected) {
 
-        // Given
-        String password = "password123";
+    @Test
+    @DisplayName("비밀번호가 7자이면 예외가 발생한다")
+    void 비밀번호_7자_예외() {
+        String email = "test@example.com";
+        String password = "pass123";
 
-        // When
-        boolean result = validator.validate(email, password);
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> validator.validate(email, password)
+        );
 
-        // Then
-        assertEquals(expected, result);
+        assertEquals(
+                "비밀번호는 8자 이상이어야 합니다.",
+                exception.getMessage()
+        );
     }
-    @ParameterizedTest
-    @CsvSource({
-            "1234567, false",
-            "12345678, true",
-            "123456789, true"
-    })
-    void 비밀번호_길이_검증(String password, boolean expected) {
-        boolean result = validator.validate("test@example.com", password);
 
-        assertEquals(expected, result);
+    @Test
+    @DisplayName("비밀번호가 정확히 8자이면 성공한다")
+    void 비밀번호_8자_성공() {
+        String email = "test@example.com";
+        String password = "pass1234";
+
+        assertDoesNotThrow(
+                () -> validator.validate(email, password)
+        );
     }
 }
