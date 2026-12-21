@@ -1,0 +1,83 @@
+{
+    "id": "c290900b-df4e-4834-bb0f-ca49fc86f9a6",
+    "summary": {
+        "internalCount": 7,
+        "pgCount": 5,
+        "internalTotalAmount": 290000,
+        "pgTotalAmount": 179000,
+        "categoryCounts": {
+            "MATCHED": 2,
+            "AMOUNT_MISMATCH": 1,
+            "STATUS_MISMATCH": 1,
+            "MISSING_IN_PG": 1,
+            "MISSING_IN_INTERNAL": 1,
+            "DUPLICATE": 1
+        },
+        "mismatchTotalAmount": 211000
+    },
+    "details": [
+        {
+            "txId": "TX-006",
+            "category": "DUPLICATE",
+            "internalAmount": 120000,
+            "pgAmount": null,
+            "internalStatus": "APPROVED",
+            "pgStatus": null,
+            "source": "internal"
+        },
+        {
+            "txId": "TX-001",
+            "category": "MATCHED",
+            "internalAmount": 10000,
+            "pgAmount": 10000,
+            "internalStatus": "APPROVED",
+            "pgStatus": "APPROVED",
+            "source": null
+        },
+        {
+            "txId": "TX-002",
+            "category": "AMOUNT_MISMATCH",
+            "internalAmount": 20000,
+            "pgAmount": 19000,
+            "internalStatus": "APPROVED",
+            "pgStatus": "APPROVED",
+            "source": null
+        },
+        {
+            "txId": "TX-003",
+            "category": "STATUS_MISMATCH",
+            "internalAmount": 30000,
+            "pgAmount": 30000,
+            "internalStatus": "APPROVED",
+            "pgStatus": "CANCELED",
+            "source": null
+        },
+        {
+            "txId": "TX-004",
+            "category": "MISSING_IN_PG",
+            "internalAmount": 40000,
+            "pgAmount": null,
+            "internalStatus": "APPROVED",
+            "pgStatus": null,
+            "source": null
+        },
+        {
+            "txId": "TX-007",
+            "category": "MATCHED",
+            "internalAmount": 70000,
+            "pgAmount": 70000,
+            "internalStatus": "CANCELED",
+            "pgStatus": "CANCELED",
+            "source": null
+        },
+        {
+            "txId": "TX-005",
+            "category": "MISSING_IN_INTERNAL",
+            "internalAmount": null,
+            "pgAmount": 50000,
+            "internalStatus": null,
+            "pgStatus": "APPROVED",
+            "source": null
+        }
+    ]
+}
