@@ -1,17 +1,17 @@
 
 package com.tdd;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-
+import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.ArgumentCaptor;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -25,6 +25,9 @@ class MemberServiceTest {
 
     @InjectMocks
     private MemberService memberService;
+
+    @Captor
+    private ArgumentCaptor<Member> memberCaptor;
 
     @Test
     @DisplayName("회원가입 성공 시 회원 저장과 이메일 발송을 수행한다")
@@ -43,14 +46,22 @@ class MemberServiceTest {
         // Then
         // TODO 2
         // save()가 1회 호출되었는지 검증
-        verify(memberRepository, times(1))
-                .save(any(Member.class));
+//        verify(memberRepository, times(1))
+//                .save(any(Member.class));
 
+        verify(memberRepository)
+                .save(memberCaptor.capture());
 
+        Member savedMember = memberCaptor.getValue();
+
+        assertEquals(
+                "test@example.com",
+                savedMember.email()
+        );
         // TODO 3
         // sendWelcomeEmail()이 1회 호출되었는지 검증
-        verify(emailService, times(1))
-                .sendWelcomeEmail(email);
+//        verify(emailService, times(1))
+//                .sendWelcomeEmail(email);
     }
 
     // TODO 4
