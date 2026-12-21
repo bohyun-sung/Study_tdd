@@ -29,6 +29,12 @@ class MemberServiceTest {
     @Captor
     private ArgumentCaptor<Member> memberCaptor;
 
+    /**
+     *  existsByEmail()이 false를 반환하도록 설정
+     *  memberService.signUp(email) 실행
+     *  save() 1회 호출 검증
+     *  sendWelcomeEmail() 1회 호출 검증
+     */
     @Test
     @DisplayName("회원가입 성공")
     void 회원가입_성공() {
@@ -52,10 +58,48 @@ class MemberServiceTest {
                 .sendWelcomeEmail(email);
     }
 
-    @DisplayName("DB 저장 실패 시 이메일을 발송하지 않는다")
-    void 회원저장_실패() {
+    /**
+     *  existsByEmail()이 true를 반환하도록 설정
+     *  IllegalArgumentException 검증
+     *  save() 호출되지 않았는지 검증
+     *  이메일 발송되지 않았는지 검증
+     */
+    @Test
+    @DisplayName("중복_이메일")
+    void 중복_이메일() {
 
-        // Given
+        // given
+        String email = "test@example.com";
+
+        given(memberRepository.existsByEmail(email))
+                .willReturn(true);
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> memberService.signUp(email));
+
+        assertEquals("이미 가입된 이메일입니다.", exception.getMessage());
+
+        then(memberRepository)
+                .should(never())
+                .save(any(Member.class));
+
+        then(emailService)
+                .should(never())
+                .sendWelcomeEmail(email);
+    }
+
+    /**
+     * existsByEmail()이 false를 반환하도록 설정
+     * save()에서 RuntimeException 발생
+     * 예외 메시지 검증
+     * 이메일 발송되지 않았는지 검증
+     */
+    @Test
+    @DisplayName("DB_저장_실패")
+    void DB_저장_실패() {
+
+        // given
         String email = "test@example.com";
 
         given(memberRepository.existsByEmail(email))
@@ -65,11 +109,10 @@ class MemberServiceTest {
                 .given(memberRepository)
                 .save(any(Member.class));
 
-        // When & Then
+        // when & then
         RuntimeException exception = assertThrows(
                 RuntimeException.class,
-                () -> memberService.signUp(email)
-        );
+                () -> memberService.signUp(email));
 
         assertEquals("DB 저장 실패", exception.getMessage());
 
@@ -77,4 +120,5 @@ class MemberServiceTest {
                 .should(never())
                 .sendWelcomeEmail(email);
     }
+
 }
