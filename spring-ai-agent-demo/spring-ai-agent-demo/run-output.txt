@@ -1,0 +1,30 @@
+$ java -jar spring-ai-agent-demo-0.1.0.jar run --spring.main.banner-mode=off --logging.level.root=WARN
+== PHASE 1: model call -> tool call -> parse -> checkpoint ==
+[checkpoint] state saved to checkpoint.json
+[checkpoint] PAUSED. The flow can resume later from this exact point.
+[phase1] extracted=ExtractedPosting[requiredSkills=[Java, Spring Boot, SQL, Kotlin], preferredSkills=[AWS, LLM API], experience=1-3 years]
+[phase1] tool invocations so far=1
+[phase1] runId=40685ed1-d198-4af2-8b09-936e477b6b0d pausedAtNode=checkpoint
+
+$ cat checkpoint.json
+{
+  "runId": "40685ed1-d198-4af2-8b09-936e477b6b0d",
+  "pausedAtNode": "checkpoint",
+  "input": {
+    "title": "Sample Backend Engineer (Java/Spring Boot)",
+    "body": "Build analysis APIs with Java and Spring Boot. SQL and Git required. AWS and LLM API experience preferred. 1-3 years of backend experience.",
+    "deadline": "2026-12-22"
+  },
+  "extracted": {
+    "requiredSkills": ["Java", "Spring Boot", "SQL", "Kotlin"],
+    "preferredSkills": ["AWS", "LLM API"],
+    "experience": "1-3 years"
+  }
+}
+
+$ java -jar spring-ai-agent-demo-0.1.0.jar resume --spring.main.banner-mode=off --logging.level.root=WARN
+== PHASE 2: resume -> tool compute -> validate -> report ==
+[resume] loaded checkpoint runId=40685ed1-d198-4af2-8b09-936e477b6b0d pausedAtNode=checkpoint
+[report] title=Sample Backend Engineer (Java/Spring Boot)
+[report] fitScore=75 daysLeft=7 passed=true
+[report] notes=[matched skills: [Java, Spring Boot, SQL]]

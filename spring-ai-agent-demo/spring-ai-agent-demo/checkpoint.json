@@ -1,0 +1,14 @@
+{
+  "runId": "40685ed1-d198-4af2-8b09-936e477b6b0d",
+  "pausedAtNode": "checkpoint",
+  "input": {
+    "title": "Sample Backend Engineer (Java/Spring Boot)",
+    "body": "Build analysis APIs with Java and Spring Boot. SQL and Git required. AWS and LLM API experience preferred. 1-3 years of backend experience.",
+    "deadline": "2026-12-22"
+  },
+  "extracted": {
+    "requiredSkills": ["Java", "Spring Boot", "SQL", "Kotlin"],
+    "preferredSkills": ["AWS", "LLM API"],
+    "experience": "1-3 years"
+  }
+}
