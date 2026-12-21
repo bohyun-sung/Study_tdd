@@ -36,35 +36,31 @@ class MemberServiceTest {
         // Given
         String email = "test@example.com";
 
-        // TODO 1
-        // existsByEmail()이 false를 반환하도록 설정
+        // 중복 회원이 아니므로 회원가입 진행
         when(memberRepository.existsByEmail(email))
                 .thenReturn(false);
-        // When
-        memberService.signUp(email);
 
-        // Then
+        // TODO 1
+        // save()에서 RuntimeException 발생하도록 설정
+        doThrow(new RuntimeException("DB 저장 실패"))
+                .when(memberRepository)
+                .save(any(Member.class));
+
+
+        // When & Then
         // TODO 2
-        // save()가 1회 호출되었는지 검증
-//        verify(memberRepository, times(1))
-//                .save(any(Member.class));
+        // assertThrows로 예외 검증
+        RuntimeException exception = assertThrows(
+                RuntimeException.class,
+                () -> memberService.signUp(email));
 
-        verify(memberRepository)
-                .save(memberCaptor.capture());
+        assertEquals("DB 저장 실패", exception.getMessage());
 
-        Member savedMember = memberCaptor.getValue();
-
-        assertEquals(
-                "test@example.com",
-                savedMember.email()
-        );
-        // TODO 3
-        // sendWelcomeEmail()이 1회 호출되었는지 검증
-//        verify(emailService, times(1))
-//                .sendWelcomeEmail(email);
+        // 이메일 발송이 호출되지 않았는지 검증
+        verify(emailService, never())
+                .sendWelcomeEmail(email);
     }
 
-    // TODO 4
     @Test
     @DisplayName("중복 이메일 예외 테스트 작성")
     void 중복_이메일() {
@@ -79,6 +75,7 @@ class MemberServiceTest {
         assertEquals("이미 가입된 이메일입니다.", exception.getMessage());
 
     }
+
     // TODO 5
     @Test
     @DisplayName("중복 이메일일 때 save()가 호출되지 않는지 검증")
