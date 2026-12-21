@@ -1,5 +1,5 @@
 
-package com.tdd;
+package com.tdd.study;
 
 public class MemberValidator {
 

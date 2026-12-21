@@ -1,3 +1,5 @@
+package com.tdd.study;
+
 public class Calculater {
      public static double calculateDiscountedPrice(double price, double discountRate) {
         if (price < 0 || discountRate < 0 || discountRate > 100) {

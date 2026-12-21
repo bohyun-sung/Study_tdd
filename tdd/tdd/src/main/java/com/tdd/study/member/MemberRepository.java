@@ -1,4 +1,4 @@
-package com.tdd;
+package com.tdd.study.member;
 
 public interface MemberRepository {
 
